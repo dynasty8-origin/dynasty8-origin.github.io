@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynasty 8 — Origine RP</title>
+<meta name="claude:search" content="Catalogue immobilier Dynasty 8 pour un serveur de roleplay GTA, avec biens à vendre ou louer, filtres et configurateur de devis client. Les agents déverrouillent un mode gestion par code PIN pour modifier les prix, ajouter des biens, enregistrer les ventes et exporter le site. Thème vert profond et blanc, style agence immobilière de luxe.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#0c1210);--card:light-dark(#fff,#141c19);--ink:light-dark(#131815,#eef2ef);--mute:light-dark(#5d675f,#98a59c);--line:light-dark(#dcdfd8,#26312c);--brand:#0b5e44;--brand2:light-dark(#e3efe8,#173a2e);--acc:#d9a441;--bad:#c2412d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button,.btn{font:600 15px Inter,sans-serif;border:0;border-radius:10px;padding:11px 16px;min-height:44px;cursor:pointer;background:var(--brand);color:#fff}
+button.ghost{background:transparent;color:inherit;border:1px solid var(--line)}button.warn{background:var(--bad)}button.acc{background:var(--acc);color:#1b1404}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--brand);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{display:flex;gap:14px;align-items:center}
+.mark{width:54px;height:54px;border-radius:12px;background:#fff;color:var(--brand);display:grid;place-items:center;font:900 30px Archivo}
+.logo h1{font-size:clamp(28px,5vw,44px);font-weight:900}
+.logo p{margin:2px 0 0;opacity:.85;font-size:14px}
+.logo b{color:var(--acc)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.actions button.on{background:var(--acc);color:#1b1404;border-color:var(--acc)}
+.banner{background:var(--acc);color:#1b1404;font-size:14px;font-weight:600;padding:10px 0}
+</style>
+<header>
+ <div class="wrap top">
+  <div class="logo"><div class="mark">8</div><div><h1>DYNASTY 8</h1><p><b>ORIGINE RP</b> · Catalogue officiel &amp; configurateur de devis client</p></div></div>
+  <div class="actions">
+   <button id="bAgent">Accès agent</button>
+   <button id="bLock" class="hide">Verrouiller</button>
+   <button id="bSave" class="hide">Enregistrer &amp; publier</button>
+  </div>
+ </div>
+ <div id="agentBanner" class="banner hide"><div class="wrap">Mode gestion agent activé : modifie les prix d'achat, loyers journaliers, coûts de construction privée et photos directement sur les fiches.</div></div>
+</header>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:22px 0 8px}
+.filters input{flex:1 1 240px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.sort{flex:0 0 190px}
+.count{color:var(--mute);font-size:14px;margin:6px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,var(--brand),#06291e);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .none{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.55);font:800 15px Archivo}
+.ph .tag{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
+.ph .nav{position:absolute;bottom:8px;right:8px;display:flex;gap:6px}
+.ph .nav button{min-height:34px;padding:4px 10px;background:rgba(0,0,0,.55)}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{font-size:21px}
+.meta{color:var(--mute);font-size:14px}
+.prices{display:flex;gap:10px;flex-wrap:wrap}
+.pr{flex:1;background:var(--brand2);border-radius:10px;padding:8px 10px}
+.pr small{display:block;font-size:12px;color:var(--mute)}
+.pr strong{font:800 19px Archivo}
+.card .go{margin-top:auto}
+.edit{display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+.edit .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.edit input{min-height:40px;padding:8px 10px}
+.edit .btns{display:flex;gap:6px;flex-wrap:wrap}
+.edit .btns button{min-height:38px;padding:6px 12px;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;background:var(--card);border:1px dashed var(--line);border-radius:16px}
+.sample{font-size:13px;color:var(--mute)}
+</style>
+<main class="wrap">
+ <div class="filters">
+  <input id="q" type="search" placeholder="Rechercher un bien, un quartier, un mot-clé…" aria-label="Recherche">
+  <select id="sort" class="sort" aria-label="Tri"><option value="">Tri : par défaut</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option><option value="sd">Surface décroissante</option></select>
+ </div>
+ <div class="chips" id="cats"></div>
+ <p class="count" id="count"></p>
+ <div class="cards" id="cards"></div>
+</main>
+
+<style>
+.panel{background:var(--card);border-top:1px solid var(--line);padding:36px 0}
+.panel h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px}
+.panel .sub{color:var(--mute);margin:0 0 20px}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;background:var(--bg)}
+.box h3{font-size:20px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--brand);color:#fff;border-radius:14px;padding:16px}
+.kpi:nth-child(2){background:var(--bad)}.kpi:nth-child(3){background:var(--acc);color:#1b1404}
+.kpi small{font-size:13px;opacity:.85}.kpi div{font:900 clamp(24px,3.5vw,34px) Archivo}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:13px}
+td button{min-height:36px;padding:5px 10px;font-size:13px}
+.trunks .tr{display:grid;grid-template-columns:1fr 140px 44px;gap:8px;margin-bottom:8px}
+.trunks .tr button{padding:0}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<section id="agent" class="panel hide">
+ <div class="wrap">
+  <h2>Espace agent privé</h2>
+  <p class="sub">Visible uniquement après déverrouillage par code PIN.</p>
+
+  <div class="kpis">
+   <div class="kpi"><small>Total encaissé</small><div id="kIn">0 $</div></div>
+   <div class="kpi"><small>Dépenses construction</small><div id="kCost">0 $</div></div>
+   <div class="kpi"><small>Bénéfice net</small><div id="kNet">0 $</div></div>
+  </div>
+
+  <div class="box">
+   <h3>Enregistrer une vente</h3>
+   <form id="saleForm" class="grid2">
+    <div><label for="sProp">Bien</label><select id="sProp" required></select></div>
+    <div><label for="sClient">Client RP</label><input id="sClient" required placeholder="Prénom Nom"></div>
+    <div><label for="sForm">Formule</label><select id="sForm"><option>Achat comptant</option><option>Location-vente</option><option>Location journalière</option></select></div>
+    <div><label for="sAmt">Montant encaissé ($)</label><input id="sAmt" type="number" min="0" required></div>
+    <div><label for="sCost">Coût de construction ($)</label><input id="sCost" type="number" min="0" value="0"></div>
+    <div style="align-self:end"><button type="submit" style="width:100%">Enregistrer la vente</button></div>
+   </form>
+  </div>
+
+  <div class="box"><h3>Devis clients en attente</h3><div id="pending"></div></div>
+  <div class="box"><h3>Historique des ventes</h3><div id="sales"></div></div>
+
+  <div class="box">
+   <h3>Ajouter un bien</h3>
+   <form id="addForm" class="grid2">
+    <div><label for="aName">Nom du bien</label><input id="aName" required placeholder="Villa Vinewood Hills"></div>
+    <div><label for="aCat">Catégorie</label><select id="aCat"></select></div>
+    <div><label for="aAddr">Adresse / quartier</label><input id="aAddr" placeholder="Rockford Hills"></div>
+    <div><label for="aPrice">Prix d'achat de base ($)</label><input id="aPrice" type="number" min="0" required></div>
+    <div><label for="aRent">Loyer journalier ($)</label><input id="aRent" type="number" min="0" required></div>
+    <div><label for="aCons">Coût construction privée ($)</label><input id="aCons" type="number" min="0" value="0"></div>
+    <div><label for="aSurf">Surface (m²)</label><input id="aSurf" type="number" min="0"></div>
+    <div><label for="aRooms">Configuration des pièces</label><input id="aRooms" placeholder="3 ch. · 2 sdb · garage"></div>
+    <div style="grid-column:1/-1"><label for="aDesc">Description</label><textarea id="aDesc" rows="2"></textarea></div>
+    <div><label for="aFile">Photos depuis le PC</label><input id="aFile" type="file" accept="image/*" multiple></div>
+    <div><label for="aUrl">…ou URL d'image (une par ligne)</label><textarea id="aUrl" rows="1" placeholder="https://…"></textarea></div>
+    <div style="grid-column:1/-1"><button type="submit">Ajouter au catalogue</button></div>
+   </form>
+  </div>
+
+  <div class="box">
+   <h3>Paramètres financiers de l'agence</h3>
+   <div class="grid2">
+    <div><label for="pRate">Taux d'intérêt location-vente (%)</label><input id="pRate" type="number" min="0" step="0.5"></div>
+    <div><label for="pFee">Frais de gestion (% par bien)</label><input id="pFee" type="number" min="0" step="0.5"></div>
+    <div><label for="pPaymax">Versements max (location-vente)</label><input id="pPaymax" type="number" min="1"></div>
+   </div>
+   <h3 style="margin-top:16px;font-size:17px">Extensions de coffre ($)</h3>
+   <div class="trunks" id="trunks"></div>
+   <button type="button" class="ghost" id="addTrunk">+ Ajouter une extension</button>
+  </div>
+
+  <div class="box">
+   <h3>Discord &amp; sécurité</h3>
+   <div class="grid2">
+    <div style="grid-column:1/-1"><label for="pHook">Webhook Discord (réception des devis)</label><input id="pHook" placeholder="https://discord.com/api/webhooks/…"></div>
+    <div><label for="pPin">Nouveau code PIN</label><input id="pPin" type="password" inputmode="numeric" placeholder="Laisser vide = inchangé"></div>
+    <div style="align-self:end"><button type="button" id="savePin" class="ghost" style="width:100%">Changer le PIN</button></div>
+   </div>
+   <p class="sample">Attention : sur un site statique, le webhook et l'empreinte du PIN se trouvent dans le code de la page. Une personne qui sait lire le code peut les retrouver.</p>
+  </div>
+
+  <div class="box"><h3>Historique des demandes clients</h3><div id="reqs"></div><div class="row-btns"><button class="ghost" id="clearReqs">Vider l'historique</button></div></div>
+
+  <div class="box" id="saveBox">
+   <h3>Enregistrer &amp; publier</h3>
+   <p class="sub" style="margin:0 0 6px">« Exporter la page HTML » crée une page autonome avec les biens, les photos, les prix, les loyers, les paramètres et le PIN intégrés. Les ventes et les devis n'y sont pas inclus. Mets ce fichier en ligne à la place de l'ancien pour publier tes changements.</p>
+   <div class="row-btns">
+    <button id="expHtml">Exporter la page HTML</button>
+    <button class="ghost" id="expJson">Exporter une sauvegarde JSON</button>
+    <label class="btn" style="background:transparent;color:inherit;border:1px solid var(--line);margin:0;display:inline-flex;align-items:center;font-size:15px;color:var(--ink)">Importer une sauvegarde<input type="file" id="impJson" accept=".json,application/json" class="hide"></label>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{background:var(--brand);color:#fff;padding:24px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;opacity:.9}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:14px;z-index:50}
+.dlg{background:var(--card);color:var(--ink);border-radius:18px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:22px}
+.dlg h3{font-size:24px;margin-bottom:4px}
+.dlg .x{float:right;min-height:40px;background:transparent;color:inherit;border:1px solid var(--line)}
+.lines{margin:14px 0;border-top:1px solid var(--line)}
+.lines div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lines .tot{font:800 20px Archivo;border:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:60;max-width:90vw}
+pre.out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;max-height:200px;overflow:auto}
+</style>
+<footer><div class="wrap"><span>Dynasty 8 · Origine RP — agence immobilière (roleplay)</span><span id="foot"></span></div></footer>
+<div id="modal" class="modal hide" role="dialog" aria-modal="true"><div class="dlg" id="dlg"></div></div>
+
+<script type="application/json" id="d8-data">null</script>
+<script>
+{
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const CATS=['Appartements & studios','Maisons & villas','Bureaux & locaux','Garages & entrepôts'];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Math.round(+n||0).toLocaleString('fr-FR')+' $';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();return d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('d8:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of 'd8:'+s)h=(h*33^c.charCodeAt(0))>>>0;return 'f'+h.toString(16)}}
+
+const DEFAULT={rev:0,props:[
+ {id:'ex1',name:'Penthouse Eclipse Towers',cat:CATS[0],addr:'Del Perro',price:1250000,rent:9000,cons:150000,surface:220,rooms:'3 ch. · 3 sdb · vue océan',desc:'Dernier étage, terrasse panoramique, accès ascenseur privé.',photos:[],sample:1},
+ {id:'ex2',name:'Villa Vinewood Hills',cat:CATS[1],addr:'North Conker Avenue',price:2400000,rent:15000,cons:300000,surface:480,rooms:'5 ch. · piscine · garage 4 places',desc:'Grande villa sur les hauteurs avec piscine à débordement.',photos:[],sample:1},
+ {id:'ex3',name:'Bureau Maze Bank West',cat:CATS[2],addr:'Del Perro',price:900000,rent:6500,cons:120000,surface:300,rooms:'Open space · 2 bureaux · salle de réunion',desc:'Locaux professionnels clé en main.',photos:[],sample:1},
+ {id:'ex4',name:'Entrepôt La Mesa',cat:CATS[3],addr:'La Mesa',price:450000,rent:3000,cons:60000,surface:600,rooms:'Hangar · quai de chargement',desc:'Grand volume de stockage, accès poids lourds.',photos:[],sample:1}],
+ settings:{rate:15,fee:5,paymax:8,trunks:[{label:'Aucune',price:0},{label:'Coffre +50 kg',price:25000},{label:'Coffre +100 kg',price:45000},{label:'Coffre +200 kg',price:80000}],webhook:'',pin:''},
+ sales:[],quotes:[]};
+
+let D;
+{
+ let emb=null;try{emb=JSON.parse($('#d8-data').textContent)}catch(e){}
+ let loc=null;try{loc=JSON.parse(localStorage.getItem('d8data'))}catch(e){}
+ D=structuredClone(DEFAULT);
+ if(emb){D.props=emb.props;D.settings=emb.settings;D.rev=emb.rev||0}
+ if(loc){D.sales=loc.sales||[];D.quotes=loc.quotes||[];if(!emb||(loc.rev||0)>=(emb.rev||0)){D.props=loc.props;D.settings=loc.settings;D.rev=loc.rev||0}}
+}
+function store(bump){if(bump)D.rev=Date.now();try{localStorage.setItem('d8data',JSON.stringify(D))}catch(e){toast("Stockage plein : exporte une sauvegarde JSON (les photos prennent beaucoup de place).")}}
+
+let agent=false,cat='',photoIdx={};
+let tt;function toast(m){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.append(t)}t.textContent=m;clearTimeout(tt);tt=setTimeout(()=>t.remove(),3200)}
+function modal(html){$('#dlg').innerHTML='<button class="x" data-close aria-label="Fermer">✕</button>'+html;$('#modal').classList.remove('hide')}
+function close(){$('#modal').classList.add('hide')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+/* ---------- catalogue ---------- */
+$('#cats').innerHTML=['',...CATS].map(c=>`<button class="chip${c?'':' on'}" data-c="${esc(c)}">${c||'Tous les biens'}</button>`).join('');
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('#q').addEventListener('input',render);$('#sort').addEventListener('change',render);
+$('#aCat').innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join('');
+
+function render(){
+ const q=$('#q').value.trim().toLowerCase(),s=$('#sort').value;
+ let list=D.props.filter(p=>(!cat||p.cat===cat)&&(!q||[p.name,p.addr,p.desc,p.rooms,p.cat].join(' ').toLowerCase().includes(q)));
+ if(s==='pa')list.sort((a,b)=>a.price-b.price);if(s==='pd')list.sort((a,b)=>b.price-a.price);if(s==='sd')list.sort((a,b)=>(b.surface||0)-(a.surface||0));
+ $('#count').textContent=list.length+' bien'+(list.length>1?'s':'')+' disponible'+(list.length>1?'s':'')+(D.props.some(p=>p.sample)?' · les fiches marquées « exemple » sont des données d\'exemple à remplacer':'');
+ $('#cards').innerHTML=list.length?list.map(card).join(''):`<div class="empty"><h3>Aucun bien trouvé</h3><p class="meta">Essaie une autre recherche ou catégorie.</p><button id="reset">Réinitialiser les filtres</button></div>`;
+ $('#foot').textContent=D.props.length+' biens au catalogue';
+}
+function card(p){
+ const i=Math.min(photoIdx[p.id]||0,Math.max(0,p.photos.length-1)),img=p.photos[i];
+ return `<article class="card" data-id="${esc(p.id)}">
+ <div class="ph">${img?`<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">`:'<div class="none">DYNASTY 8 · photo à venir</div>'}
+  <span class="tag">${esc(p.cat)}${p.sample?' · exemple':''}</span>
+  ${p.photos.length>1?`<div class="nav"><button data-act="prev" aria-label="Photo précédente">‹</button><button data-act="next" aria-label="Photo suivante">›</button></div>`:''}</div>
+ <div class="body"><h3>${esc(p.name)}</h3>
+  <div class="meta">${esc(p.addr||'')}${p.surface?' · '+esc(p.surface)+' m²':''}${p.rooms?' · '+esc(p.rooms):''}</div>
+  ${p.desc?`<div style="font-size:15px">${esc(p.desc)}</div>`:''}
+  <div class="prices"><div class="pr"><small>Prix d'achat</small><strong>${money(p.price)}</strong></div><div class="pr"><small>Loyer / jour</small><strong>${money(p.rent)}</strong></div></div>
+  <button class="go" data-act="quote">Configurer un devis</button>
+  ${agent?`<div class="edit">
+   <div class="row"><div><label>Prix d'achat</label><input type="number" data-f="price" value="${esc(p.price)}"></div><div><label>Loyer / jour</label><input type="number" data-f="rent" value="${esc(p.rent)}"></div></div>
+   <div class="row"><div><label>Coût construction</label><input type="number" data-f="cons" value="${esc(p.cons||0)}"></div><div><label>Surface m²</label><input type="number" data-f="surface" value="${esc(p.surface||'')}"></div></div>
+   <div class="btns"><label class="btn" style="margin:0;font-size:14px;min-height:38px;padding:8px 12px;color:#fff">+ Photo PC<input type="file" accept="image/*" multiple class="hide" data-act="upl"></label>
+   <button class="ghost" data-act="url">+ Photo URL</button>${img?'<button class="ghost" data-act="delph">Retirer cette photo</button>':''}<button class="ghost" data-act="full">Modifier la fiche</button><button class="warn" data-act="del">Supprimer</button></div></div>`:''}
+ </div></article>`;
+}
+$('#cards').addEventListener('click',e=>{
+ if(e.target.id==='reset'){cat='';$('#q').value='';document.querySelectorAll('.chip').forEach((x,i)=>x.classList.toggle('on',!i));return render()}
+ const b=e.target.closest('[data-act]'),c=e.target.closest('.card');if(!b||!c)return;
+ const p=D.props.find(x=>x.id===c.dataset.id),a=b.dataset.act;if(!p)return;
+ const n=p.photos.length,i=photoIdx[p.id]||0;
+ if(a==='prev'){photoIdx[p.id]=(i-1+n)%n;render()}
+ if(a==='next'){photoIdx[p.id]=(i+1)%n;render()}
+ if(a==='quote')openQuote(p.id);
+ if(a==='delph'){p.photos.splice(i,1);photoIdx[p.id]=0;store(1);render()}
+ if(a==='url')askUrl(p);
+ if(a==='full')editFull(p);
+ if(a==='del'){if(b.dataset.ok){D.props=D.props.filter(x=>x!==p);store(1);render();fillSelects();toast('Bien supprimé')}else{b.dataset.ok=1;b.textContent='Confirmer ?'}}
+});
+$('#cards').addEventListener('change',e=>{
+ const c=e.target.closest('.card');if(!c)return;const p=D.props.find(x=>x.id===c.dataset.id);
+ if(e.target.dataset.f){p[e.target.dataset.f]=+e.target.value||0;delete p.sample;store(1);toast('Fiche mise à jour')}
+ if(e.target.dataset.act==='upl'){readImgs(e.target.files).then(arr=>{p.photos.push(...arr);store(1);render()})}
+});
+function askUrl(p){modal(`<h3>Ajouter une photo par URL</h3><p class="meta">Lien direct vers une image (.jpg, .png…).</p><input id="mUrl" placeholder="https://…"><div class="row-btns"><button id="mOk">Ajouter</button></div>`);
+ $('#mOk').onclick=()=>{const u=$('#mUrl').value.trim();if(/^https?:\/\//.test(u)){p.photos.push(u);store(1);render();close()}else toast('URL invalide')}}
+function editFull(p){
+ modal(`<h3>Modifier la fiche</h3><form id="ef" class="grid2" style="margin-top:12px">
+ <div><label>Nom</label><input name="name" value="${esc(p.name)}" required></div>
+ <div><label>Catégorie</label><select name="cat">${CATS.map(c=>`<option${c===p.cat?' selected':''}>${esc(c)}</option>`).join('')}</select></div>
+ <div><label>Adresse</label><input name="addr" value="${esc(p.addr||'')}"></div>
+ <div><label>Pièces</label><input name="rooms" value="${esc(p.rooms||'')}"></div>
+ <div style="grid-column:1/-1"><label>Description</label><textarea name="desc" rows="3">${esc(p.desc||'')}</textarea></div>
+ <div style="grid-column:1/-1"><button>Enregistrer</button></div></form>`);
+ $('#ef').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);for(const k of['name','cat','addr','rooms','desc'])p[k]=f.get(k);delete p.sample;store(1);render();fillSelects();close()};
+}
+function readImgs(files){return Promise.all([...files].map(f=>new Promise(r=>{const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1280/im.width),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);r(cv.toDataURL('image/jpeg',.78))};im.onerror=()=>r(null);im.src=rd.result};rd.readAsDataURL(f)}))).then(a=>a.filter(Boolean))}
+
+/* ---------- devis client ---------- */
+function calc(p,o){
+ const S=D.settings,trunk=S.trunks[o.trunk]||{label:'Aucune',price:0};let L=[],base=0;
+ if(o.formula==='achat'){base=p.price;L.push(['Achat comptant',base])}
+ if(o.formula==='lv'){const it=p.price*S.rate/100;base=p.price+it;L.push(['Prix du bien',p.price],[`Intérêts location-vente (${S.rate} %)`,it])}
+ if(o.formula==='loc'){base=p.rent*o.days;L.push([`Loyer ${money(p.rent)} × ${o.days} j`,base])}
+ const fee=(o.formula==='loc'?0:p.price*S.fee/100);if(fee)L.push([`Frais de gestion (${S.fee} %)`,fee]);
+ if(trunk.price)L.push([trunk.label,trunk.price]);
+ const total=base+fee+trunk.price;
+ return{L,total,trunk,per:o.formula==='lv'?total/o.pay:0};
+}
+const FL={achat:'Achat comptant',lv:'Location-vente',loc:'Location journalière'};
+function openQuote(id){
+ const S=D.settings;
+ modal(`<h3>Configurateur de devis</h3><p class="meta">Remplis le formulaire, l'agence te recontacte en jeu.</p>
+ <form id="qf" class="grid2" style="margin-top:12px">
+  <div style="grid-column:1/-1"><label for="qp">Bien</label><select id="qp">${D.props.map(p=>`<option value="${esc(p.id)}"${p.id===id?' selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+  <div><label for="qfo">Formule</label><select id="qfo"><option value="achat">Achat comptant</option><option value="lv">Location-vente</option><option value="loc">Location journalière</option></select></div>
+  <div id="qdW" class="hide"><label for="qd">Nombre de jours</label><input id="qd" type="number" min="1" max="365" value="7"></div>
+  <div id="qpW" class="hide"><label for="qpay">Nombre de versements</label><input id="qpay" type="number" min="1" max="${esc(S.paymax)}" value="${Math.min(4,S.paymax)}"></div>
+  <div><label for="qt">Extension de coffre</label><select id="qt">${S.trunks.map((t,i)=>`<option value="${i}">${esc(t.label)}${t.price?' — '+money(t.price):''}</option>`).join('')}</select></div>
+  <div><label for="qn">Nom RP</label><input id="qn" required placeholder="Prénom Nom"></div>
+  <div><label for="qc">Téléphone en jeu / Discord</label><input id="qc" required placeholder="555-0123 ou pseudo#"></div>
+  <div style="grid-column:1/-1"><label for="qm">Message (facultatif)</label><textarea id="qm" rows="2"></textarea></div>
+  <div style="grid-column:1/-1" class="lines" id="ql"></div>
+  <div style="grid-column:1/-1" class="row-btns"><button>Envoyer ma demande</button><button type="button" class="ghost" id="qcopy">Copier le devis</button></div>
+ </form>`);
+ const upd=()=>{const f=$('#qfo').value;$('#qdW').classList.toggle('hide',f!=='loc');$('#qpW').classList.toggle('hide',f!=='lv');
+  const p=D.props.find(x=>x.id===$('#qp').value),r=calc(p,opts());
+  $('#ql').innerHTML=r.L.map(([a,b])=>`<div><span>${esc(a)}</span><span>${money(b)}</span></div>`).join('')+`<div class="tot"><span>Total</span><span>${money(r.total)}</span></div>`+(r.per?`<div><span>Soit ${opts().pay} versements de</span><span>${money(r.per)}</span></div>`:'')};
+ const opts=()=>({formula:$('#qfo').value,days:Math.max(1,+$('#qd').value||1),pay:Math.min(S.paymax,Math.max(1,+$('#qpay').value||1)),trunk:+$('#qt').value});
+ $('#qf').addEventListener('input',upd);upd();
+ const text=()=>{const p=D.props.find(x=>x.id===$('#qp').value),o=opts(),r=calc(p,o);
+  return `DEVIS DYNASTY 8 — ${today()}\nClient : ${$('#qn').value}\nContact : ${$('#qc').value}\nBien : ${p.name} (${p.cat})\nFormule : ${FL[o.formula]}${o.formula==='loc'?' — '+o.days+' jours':''}${o.formula==='lv'?' — '+o.pay+' versements de '+money(r.per):''}\n`+r.L.map(([a,b])=>`• ${a} : ${money(b)}`).join('\n')+`\nTOTAL : ${money(r.total)}`+($('#qm').value?`\nMessage : ${$('#qm').value}`:'')};
+ $('#qcopy').onclick=()=>navigator.clipboard.writeText(text()).then(()=>toast('Devis copié'),()=>toast('Copie impossible'));
+ $('#qf').onsubmit=async e=>{e.preventDefault();
+  let last=0;try{last=+localStorage.getItem('d8last')||0}catch(_){}
+  if(Date.now()-last<60000)return toast('Merci de patienter une minute entre deux demandes.');
+  const p=D.props.find(x=>x.id===$('#qp').value),o=opts(),r=calc(p,o);
+  const q={id:uid(),date:today(),client:$('#qn').value,contact:$('#qc').value,prop:p.name,propId:p.id,formula:FL[o.formula],total:Math.round(r.total),cost:p.cons||0,status:'attente',text:text()};
+  D.quotes.unshift(q);store();try{localStorage.setItem('d8last',Date.now())}catch(_){}
+  let sent=false;
+  if(D.settings.webhook){try{const res=await fetch(D.settings.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'Dynasty 8',embeds:[{title:'Nouvelle demande de devis',color:0x0b5e44,description:'```'+q.text.slice(0,3900)+'```'}]})});sent=res.ok}catch(_){}}
+  modal(`<h3>${sent?'Demande envoyée':'Demande enregistrée'}</h3><p>${sent?'Un agent Dynasty 8 te recontacte très vite en jeu.':"L'envoi automatique n'a pas fonctionné. Copie ton devis et envoie-le à l'agence sur Discord."}</p><pre class="out">${esc(q.text)}</pre><div class="row-btns"><button id="cp2">Copier le devis</button></div>`);
+  $('#cp2').onclick=()=>navigator.clipboard.writeText(q.text).then(()=>toast('Devis copié'),()=>toast('Copie impossible'));
+  renderAgent();
+ };
+}
+
+/* ---------- mode agent ---------- */
+$('#bAgent').onclick=()=>{
+ if(agent)return $('#agent').scrollIntoView({behavior:'smooth'});
+ const first=!D.settings.pin;
+ modal(`<h3>Accès agent</h3><p class="meta">${first?'Aucun PIN défini : choisis-en un maintenant (4 chiffres minimum).':'Entre le code PIN de l\'agence.'}</p><form id="pf"><input id="pin" type="password" inputmode="numeric" autocomplete="off" required minlength="4" aria-label="Code PIN"><div class="row-btns"><button>${first?'Définir le PIN':'Déverrouiller'}</button></div></form>`);
+ setTimeout(()=>$('#pin').focus(),50);
+ $('#pf').onsubmit=async e=>{e.preventDefault();const h=await hash($('#pin').value);
+  if(first){D.settings.pin=h;store(1);unlock()}else if(h===D.settings.pin)unlock();else{toast('Code PIN incorrect');$('#pin').value=''}};
+};
+function unlock(){agent=true;close();['#bLock','#bSave','#agentBanner','#agent'].forEach(s=>$(s).classList.remove('hide'));$('#bAgent').textContent='Espace agent';$('#bAgent').classList.add('on');render();renderAgent();toast('Mode agent activé')}
+$('#bLock').onclick=()=>{agent=false;['#bLock','#bSave','#agentBanner','#agent'].forEach(s=>$(s).classList.add('hide'));$('#bAgent').textContent='Accès agent';$('#bAgent').classList.remove('on');render();toast('Verrouillé')};
+$('#bSave').onclick=()=>$('#saveBox').scrollIntoView({behavior:'smooth'});
+
+function fillSelects(){$('#sProp').innerHTML=D.props.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}
+function renderAgent(){
+ if(!agent)return;fillSelects();
+ const tin=D.sales.reduce((s,x)=>s+(+x.amount||0),0),tc=D.sales.reduce((s,x)=>s+(+x.cost||0),0);
+ $('#kIn').textContent=money(tin);$('#kCost').textContent=money(tc);$('#kNet').textContent=money(tin-tc);
+ const pend=D.quotes.filter(q=>q.status==='attente');
+ $('#pending').innerHTML=pend.length?`<table class="stack"><thead><tr><th>Date</th><th>Client</th><th>Bien</th><th>Formule</th><th>Total</th><th></th></tr></thead><tbody>${pend.map(q=>`<tr><td>${esc(q.date)}</td><td>${esc(q.client)}<br><span class="meta">${esc(q.contact)}</span></td><td>${esc(q.prop)}</td><td>${esc(q.formula)}</td><td>${money(q.total)}</td><td><button data-q="sell" data-id="${esc(q.id)}">Conclure</button> <button class="ghost" data-q="drop" data-id="${esc(q.id)}">Refuser</button></td></tr>`).join('')}</tbody></table>`:'<p class="meta">Aucun devis en attente sur ce navigateur.</p>';
+ $('#sales').innerHTML=D.sales.length?`<table class="stack"><thead><tr><th>Date</th><th>Bien</th><th>Client</th><th>Formule</th><th>Encaissé</th><th>Construction</th><th>Net</th><th></th></tr></thead><tbody>${D.sales.map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(s.prop)}</td><td>${esc(s.client)}</td><td>${esc(s.formula)}</td><td>${money(s.amount)}</td><td>${money(s.cost)}</td><td><b>${money(s.amount-s.cost)}</b></td><td><button class="ghost" data-s="${esc(s.id)}">Supprimer</button></td></tr>`).join('')}</tbody></table>`:'<p class="meta">Aucune vente enregistrée.</p>';
+ $('#reqs').innerHTML=D.quotes.length?`<table class="stack"><thead><tr><th>Date</th><th>Client</th><th>Bien</th><th>Total</th><th>Statut</th></tr></thead><tbody>${D.quotes.map(q=>`<tr><td>${esc(q.date)}</td><td>${esc(q.client)}</td><td>${esc(q.prop)}</td><td>${money(q.total)}</td><td>${q.status==='attente'?'En attente':q.status==='vendu'?'Conclu':'Refusé'}</td></tr>`).join('')}</tbody></table>`:'<p class="meta">Aucune demande pour l\'instant.</p>';
+ const S=D.settings;$('#pRate').value=S.rate;$('#pFee').value=S.fee;$('#pPaymax').value=S.paymax;$('#pHook').value=S.webhook;
+ $('#trunks').innerHTML=S.trunks.map((t,i)=>`<div class="tr"><input data-t="label" data-i="${i}" value="${esc(t.label)}" aria-label="Nom"><input type="number" data-t="price" data-i="${i}" value="${esc(t.price)}" aria-label="Prix"><button class="ghost" data-tdel="${i}" aria-label="Supprimer">✕</button></div>`).join('');
+}
+$('#pending').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=D.quotes.find(x=>x.id===b.dataset.id);
+ if(b.dataset.q==='drop'){q.status='refuse';store();renderAgent()}
+ if(b.dataset.q==='sell'){const p=D.props.find(x=>x.id===q.propId);if(p)$('#sProp').value=p.id;$('#sClient').value=q.client;$('#sForm').value=q.formula;$('#sAmt').value=q.total;$('#sCost').value=q.cost||0;$('#saleForm').dataset.qid=q.id;$('#saleForm').scrollIntoView({behavior:'smooth',block:'center'})}});
+$('#sales').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;if(b.dataset.ok){D.sales=D.sales.filter(s=>s.id!==b.dataset.s);store();renderAgent()}else{b.dataset.ok=1;b.textContent='Confirmer ?'}});
+$('#sProp').addEventListener('change',()=>{const p=D.props.find(x=>x.id===$('#sProp').value);if(p)$('#sCost').value=p.cons||0});
+$('#saleForm').onsubmit=e=>{e.preventDefault();const p=D.props.find(x=>x.id===$('#sProp').value);
+ D.sales.unshift({id:uid(),date:today(),prop:p?p.name:'?',client:$('#sClient').value,formula:$('#sForm').value,amount:+$('#sAmt').value||0,cost:+$('#sCost').value||0});
+ const qid=e.target.dataset.qid;if(qid){const q=D.quotes.find(x=>x.id===qid);if(q)q.status='vendu';delete e.target.dataset.qid}
+ store();e.target.reset();renderAgent();toast('Vente enregistrée')};
+$('#addForm').onsubmit=async e=>{e.preventDefault();
+ const photos=[...await readImgs($('#aFile').files),...$('#aUrl').value.split('\n').map(s=>s.trim()).filter(s=>/^https?:\/\//.test(s))];
+ D.props.unshift({id:uid(),name:$('#aName').value,cat:$('#aCat').value,addr:$('#aAddr').value,price:+$('#aPrice').value||0,rent:+$('#aRent').value||0,cons:+$('#aCons').value||0,surface:+$('#aSurf').value||0,rooms:$('#aRooms').value,desc:$('#aDesc').value,photos});
+ store(1);e.target.reset();render();renderAgent();toast('Bien ajouté au catalogue')};
+for(const [id,k] of [['#pRate','rate'],['#pFee','fee'],['#pPaymax','paymax']])$(id).addEventListener('change',e=>{D.settings[k]=Math.max(k==='paymax'?1:0,+e.target.value||0);store(1);toast('Paramètre enregistré')});
+$('#pHook').addEventListener('change',e=>{D.settings.webhook=e.target.value.trim();store(1);toast('Webhook enregistré')});
+$('#savePin').onclick=async()=>{const v=$('#pPin').value;if(v.length<4)return toast('4 caractères minimum');D.settings.pin=await hash(v);$('#pPin').value='';store(1);toast('PIN modifié')};
+$('#trunks').addEventListener('change',e=>{const i=+e.target.dataset.i,k=e.target.dataset.t;if(!k)return;D.settings.trunks[i][k]=k==='price'?+e.target.value||0:e.target.value;store(1)});
+$('#trunks').addEventListener('click',e=>{const i=e.target.dataset.tdel;if(i==null)return;D.settings.trunks.splice(+i,1);if(!D.settings.trunks.length)D.settings.trunks.push({label:'Aucune',price:0});store(1);renderAgent()});
+$('#addTrunk').onclick=()=>{D.settings.trunks.push({label:'Nouvelle extension',price:0});store(1);renderAgent()};
+$('#clearReqs').onclick=e=>{const b=e.target;if(b.dataset.ok){D.quotes=[];store();renderAgent();delete b.dataset.ok;b.textContent="Vider l'historique"}else{b.dataset.ok=1;b.textContent='Confirmer ?'}};
+
+/* ---------- export / import ---------- */
+function download(name,text,type){
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove()}catch(e){}
+ modal(`<h3>${esc(name)}</h3><p class="meta">Si le téléchargement n'a pas démarré, copie le contenu ci-dessous et colle-le dans un fichier nommé <b>${esc(name)}</b>.</p><pre class="out" id="dlo"></pre><div class="row-btns"><button id="dlc">Copier</button></div>`);
+ $('#dlo').textContent=text.length>4000?text.slice(0,4000)+'\n… ('+text.length+' caractères au total)':text;
+ $('#dlc').onclick=()=>navigator.clipboard.writeText(text).then(()=>toast('Copié'),()=>toast('Copie impossible'));
+}
+$('#expHtml').onclick=()=>{
+ store(1);const pub={rev:D.rev,props:D.props,settings:D.settings};
+ const json=JSON.stringify(pub).replace(/</g,'\\u003c');
+ const out=SRC.replace(/(<script type="application\/json" id="d8-data">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+ download('dynasty8.html',out,'text/html');
+};
+$('#expJson').onclick=()=>download('dynasty8-sauvegarde-'+new Date().toLocaleDateString('fr-FR').replace(/\//g,'-')+'.json',JSON.stringify(D,null,1),'application/json');
+$('#impJson').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!Array.isArray(d.props))throw 0;D={...structuredClone(DEFAULT),...d};D.settings={...DEFAULT.settings,...d.settings};store(1);render();renderAgent();toast('Sauvegarde importée')}catch(_){toast('Fichier invalide')}};rd.readAsText(f);e.target.value=''};
+
+render();
+}
+</script>
+</body>
+</html>
