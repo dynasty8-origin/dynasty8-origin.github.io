@@ -236,7 +236,13 @@ let D;
  let loc=null;try{loc=JSON.parse(localStorage.getItem('d8data'))}catch(e){}
  D=structuredClone(DEFAULT);
  if(emb){D.props=emb.props;D.settings=emb.settings;D.rev=emb.rev||0}
- if(loc){D.sales=loc.sales||[];D.quotes=loc.quotes||[];if(!emb||(loc.rev||0)>=(emb.rev||0)){D.props=loc.props;D.settings=loc.settings;D.rev=loc.rev||0}}
+ if(loc){D.sales=loc.sales||[];D.quotes=loc.quotes||[];
+  /* les modifs locales ne comptent que si elles ont été faites avec le PIN officiel publié */
+  const official=emb&&emb.settings&&emb.settings.pin;
+  const trusted=!official||loc.auth===official||(loc.settings&&loc.settings.pin===official);
+  D.auth=loc.auth;
+  if(trusted&&(!emb||(loc.rev||0)>=(emb.rev||0))){D.props=loc.props;D.settings=loc.settings;D.rev=loc.rev||0}}
+ if(emb&&emb.settings&&emb.settings.pin)D.settings.pin=emb.settings.pin;
 }
 function store(bump){if(bump)D.rev=Date.now();try{localStorage.setItem('d8data',JSON.stringify(D))}catch(e){toast("Stockage plein : exporte une sauvegarde JSON (les photos prennent beaucoup de place).")}}
 
@@ -380,7 +386,7 @@ $('#bAgent').onclick=()=>{
  $('#pf').onsubmit=async e=>{e.preventDefault();const h=await hash($('#pin').value);
   if(first){D.settings.pin=h;store(1);unlock()}else if(h===D.settings.pin)unlock();else{toast('Code PIN incorrect');$('#pin').value=''}};
 };
-function unlock(){agent=true;close();['#bLock','#bSave','#agentBanner','#agent'].forEach(s=>$(s).classList.remove('hide'));$('#bAgent').textContent='Espace agent';$('#bAgent').classList.add('on');render();renderAgent();toast('Mode agent activé')}
+function unlock(){agent=true;D.auth=D.settings.pin;store();close();['#bLock','#bSave','#agentBanner','#agent'].forEach(s=>$(s).classList.remove('hide'));$('#bAgent').textContent='Espace agent';$('#bAgent').classList.add('on');render();renderAgent();toast('Mode agent activé')}
 $('#bLock').onclick=()=>{agent=false;['#bLock','#bSave','#agentBanner','#agent'].forEach(s=>$(s).classList.add('hide'));$('#bAgent').textContent='Accès agent';$('#bAgent').classList.remove('on');render();toast('Verrouillé')};
 $('#bSave').onclick=()=>$('#saveBox').scrollIntoView({behavior:'smooth'});
 
